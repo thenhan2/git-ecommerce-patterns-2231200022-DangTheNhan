@@ -8,15 +8,20 @@ class OrderTracker {
 
     addObserver(observer) {
         // TODO: Add the observer to the `this.observers` array.
+        this.observers.push(observer);
     }
 
     removeObserver(observer) {
         // TODO: Remove the observer from the `this.observers` array.
+        this.observers = this.observers.filter(obs => obs !== observer);
     }
 
     notifyObservers() {
         // TODO: Loop through all observers and call their `update` method.
         // Pass `this.orderId` and `this.status` to the update method.
+        for (const observer of this.observers) {
+            observer.update(this.orderId, this.status);
+        }
     }
 
     updateStatus(newStatus) {
